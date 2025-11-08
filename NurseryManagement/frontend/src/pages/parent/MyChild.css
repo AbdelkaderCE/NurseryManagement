@@ -1,0 +1,5 @@
+/* Additional styles for MyChild page */
+.child-profile-page {
+  min-height: 100vh;
+  background: #f8f9fa;
+}

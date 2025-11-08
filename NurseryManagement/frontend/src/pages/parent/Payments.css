@@ -1,0 +1,5 @@
+/* Additional styles for Payments page */
+.payments-page {
+  min-height: 100vh;
+  background: #f8f9fa;
+}

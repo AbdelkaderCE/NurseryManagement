@@ -1,0 +1,229 @@
+nursery-management-system/
+├──  frontend/                          # React.js Frontend Application
+│   ├──  public/
+│   │   ├── index.html
+│   │   ├── favicon.ico
+│   │   └── manifest.json
+│   ├──  src/
+│   │   ├──  components/
+│   │   │   ├──  common/
+│   │   │   │   ├── Header/
+│   │   │   │   │   ├── Header.js
+│   │   │   │   │   └── Header.css
+│   │   │   │   ├── Footer/
+│   │   │   │   │   ├── Footer.js
+│   │   │   │   │   └── Footer.css
+│   │   │   │   ├── Sidebar/
+│   │   │   │   │   ├── Sidebar.js
+│   │   │   │   │   └── Sidebar.css
+│   │   │   │   ├── LoadingSpinner/
+│   │   │   │   │   ├── LoadingSpinner.js
+│   │   │   │   │   └── LoadingSpinner.css
+│   │   │   │   ├── Modal/
+│   │   │   │   │   ├── Modal.js
+│   │   │   │   │   └── Modal.css
+│   │   │   │   └── ProtectedRoute.js
+│   │   │   ├──  admin/
+│   │   │   │   ├── Dashboard/
+│   │   │   │   │   ├── AdminDashboard.js
+│   │   │   │   │   └── AdminDashboard.css
+│   │   │   │   ├── ChildManagement/
+│   │   │   │   │   ├── ChildManagement.js
+│   │   │   │   │   └── ChildManagement.css
+│   │   │   │   ├── EmployeeManagement/
+│   │   │   │   │   ├── EmployeeManagement.js
+│   │   │   │   │   └── EmployeeManagement.css
+│   │   │   │   ├── FinancialReports/
+│   │   │   │   │   ├── FinancialReports.js
+│   │   │   │   │   └── FinancialReports.css
+│   │   │   │   └── Analytics/
+│   │   │   │       ├── Analytics.js
+│   │   │   │       └── Analytics.css
+│   │   │   ├──  employee/
+│   │   │   │   ├── Dashboard/
+│   │   │   │   │   ├── EmployeeDashboard.js
+│   │   │   │   │   └── EmployeeDashboard.css
+│   │   │   │   ├── ChildTracker/
+│   │   │   │   │   ├── ChildTracker.js
+│   │   │   │   │   └── ChildTracker.css
+│   │   │   │   ├── ActivityLogger/
+│   │   │   │   │   ├── ActivityLogger.js
+│   │   │   │   │   └── ActivityLogger.css
+│   │   │   │   └── Attendance/
+│   │   │   │       ├── Attendance.js
+│   │   │   │       └── Attendance.css
+│   │   │   └──  parent/
+│   │   │       ├── Dashboard/
+│   │   │       │   ├── ParentDashboard.js
+│   │   │       │   └── ParentDashboard.css
+│   │   │       ├── ChildProfile/
+│   │   │       │   ├── ChildProfile.js
+│   │   │       │   └── ChildProfile.css
+│   │   │       ├── Billing/
+│   │   │       │   ├── Billing.js
+│   │   │       │   └── Billing.css
+│   │   │       └── Messages/
+│   │   │           ├── Messages.js
+│   │   │           └── Messages.css
+│   │   ├──  pages/
+│   │   │   ├──  auth/
+│   │   │   │   ├── Login.js
+│   │   │   │   ├── Login.css
+│   │   │   │   ├── Register.js
+│   │   │   │   ├── Register.css
+│   │   │   │   ├── ForgotPassword.js
+│   │   │   │   └── ForgotPassword.css
+│   │   │   ├──  admin/
+│   │   │   │   ├── Dashboard.js
+│   │   │   │   ├── Dashboard.css
+│   │   │   │   ├── Children.js
+│   │   │   │   ├── Children.css
+│   │   │   │   ├── Employees.js
+│   │   │   │   ├── Employees.css
+│   │   │   │   ├── Parents.js
+│   │   │   │   ├── Parents.css
+│   │   │   │   ├── Finance.js
+│   │   │   │   ├── Finance.css
+│   │   │   │   ├── Reports.js
+│   │   │   │   └── Reports.css
+│   │   │   ├──  employee/
+│   │   │   │   ├── Dashboard.js
+│   │   │   │   ├── Dashboard.css
+│   │   │   │   ├── MyChildren.js
+│   │   │   │   ├── MyChildren.css
+│   │   │   │   ├── Activities.js
+│   │   │   │   ├── Activities.css
+│   │   │   │   ├── Schedule.js
+│   │   │   │   └── Schedule.css
+│   │   │   └──  parent/
+│   │   │       ├── Dashboard.js
+│   │   │       ├── Dashboard.css
+│   │   │       ├── MyChild.js
+│   │   │       ├── MyChild.css
+│   │   │       ├── Payments.js
+│   │   │       ├── Payments.css
+│   │   │       ├── Messages.js
+│   │   │       └── Messages.css
+│   │   ├──  services/
+│   │   │   ├── api.js
+│   │   │   ├── auth.js
+│   │   │   ├── children.js
+│   │   │   ├── employees.js
+│   │   │   ├── payments.js
+│   │   │   ├── activities.js
+│   │   │   ├── attendance.js
+│   │   │   └── reports.js
+│   │   ├──  utils/
+│   │   │   ├── constants.js
+│   │   │   ├── helpers.js
+│   │   │   └── validation.js
+│   │   ├──  context/
+│   │   │   ├── AuthContext.js
+│   │   │   └── AppContext.js
+│   │   ├──  styles/
+│   │   │   ├── main.css
+│   │   │   ├── components.css
+│   │   │   └── responsive.css
+│   │   ├── App.js
+│   │   ├── App.css
+│   │   └── index.js
+│   ├── package.json
+│   ├── package-lock.json
+│   └── README.md
+├──  backend/                           # Node.js/Express Backend
+│   ├──  controllers/
+│   │   ├── authController.js
+│   │   ├── childController.js
+│   │   ├── parentController.js
+│   │   ├── employeeController.js
+│   │   ├── attendanceController.js
+│   │   ├── billingController.js
+│   │   ├── activityController.js
+│   │   └── reportController.js
+│   ├──  models/
+│   │   ├── User.js
+│   │   ├── Child.js
+│   │   ├── Parent.js
+│   │   ├── Employee.js
+│   │   ├── Attendance.js
+│   │   ├── Activity.js
+│   │   ├── Invoice.js
+│   │   ├── Payment.js
+│   │   └── MedicalRecord.js
+│   ├──  routes/
+│   │   ├── auth.js
+│   │   ├── children.js
+│   │   ├── parents.js
+│   │   ├── employees.js
+│   │   ├── attendance.js
+│   │   ├── billing.js
+│   │   ├── activities.js
+│   │   └── reports.js
+│   ├──  middleware/
+│   │   ├── auth.js
+│   │   ├── validation.js
+│   │   ├── upload.js
+│   │   └── errorHandler.js
+│   ├──  config/
+│   │   ├── database.js
+│   │   ├── cloudinary.js
+│   │   ├── email.js
+│   │   └── config.js
+│   ├──  utils/
+│   │   ├── generateReports.js
+│   │   ├── sendEmail.js
+│   │   ├── invoiceGenerator.js
+│   │   └── helpers.js
+│   ├──  uploads/
+│   │   ├── profiles/
+│   │   ├── documents/
+│   │   └── activities/
+│   ├── app.js
+│   ├── server.js
+│   ├── package.json
+│   ├── package-lock.json
+│   └── .env
+├──  database/                          # Database Schema & Migrations
+│   ├──  migrations/
+│   │   ├── 001_create_users_table.js
+│   │   ├── 002_create_children_table.js
+│   │   ├── 003_create_employees_table.js
+│   │   ├── 004_create_attendance_table.js
+│   │   ├── migrate.js
+│   │   └── migration_runner.js
+│   ├──  seeds/
+│   │   ├── admin_seed.js
+│   │   ├── employees_seed.js
+│   │   ├── sample_children_seed.js
+│   │   ├── roles_permissions_seed.js
+│   │   ├── payment_plans_seed.js
+│   │   └── seed_runner.js
+│   ├──  schemas/
+│   │   ├── database_schema.sql
+│   │   ├── relationships_diagram.md
+│   │   ├── api_endpoints.md
+│   │   └── validation_rules.md
+│   └──  backups/
+│       ├── README.md
+│       ├── backup_script.js
+│       └── backup_files/
+├──  documentation/                     # Project Documentation
+│   ├──  api/
+│   │   ├── api_endpoints.md
+│   │   ├── authentication.md
+│   │   └── examples.md
+│   ├──  user-guides/
+│   │   ├── admin_guide.md
+│   │   ├── employee_guide.md
+│   │   └── parent_guide.md
+│   ├──  technical/
+│   │   ├── setup_guide.md
+│   │   ├── deployment.md
+│   │   └── troubleshooting.md
+│   └──  project/
+│       ├── requirements.md
+│       ├── specifications.md
+│       └── changelog.md
+├── .gitignore
+├── README.md
+└── package.json

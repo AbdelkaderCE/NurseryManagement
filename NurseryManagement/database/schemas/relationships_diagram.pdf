@@ -1,0 +1,36 @@
+# Database Relationships Diagram
+
+## Entity Relationships
+Users
+├── Parents (1:1)
+│ └── Parent_Children (1:many)
+│ └── Children (many:1)
+├── Employees (1:1)
+│ ├── Attendance (1:many) → Children
+│ ├── Activities (1:many)
+│ └── MedicalRecords (1:many) → Children
+
+Children
+├── Attendance (1:many)
+├── Activity_Children (many:many) ↔ Activities
+├── MedicalRecords (1:many)
+└── Invoices (1:many)
+
+Activities
+├── Activity_Children (many:many) ↔ Children
+└── Activity_Employees (many:many) ↔ Employees
+
+Invoices
+└── Payments (1:many)
+
+
+
+## Key Relationships Description
+
+1. **Users → Parents/Employees**: One-to-one relationship (user role determines type)
+2. **Parents ↔ Children**: Many-to-many through parent_children table
+3. **Employees → Activities**: Many-to-many through activity_employees table
+4. **Children → Activities**: Many-to-many through activity_children table
+5. **Children → Attendance**: One-to-many (one child can have multiple attendance records)
+6. **Children → Invoices**: One-to-many (one child can have multiple invoices)
+7. **Invoices → Payments**: One-to-many (one invoice can have multiple payments)

@@ -1,0 +1,144 @@
+.employee-management {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.employee-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.employee-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #007bff, #0056b3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.employee-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.employee-details strong {
+  color: #2c3e50;
+  font-size: 14px;
+}
+
+.employee-id {
+  font-size: 12px;
+  color: #6c757d;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-info span {
+  font-size: 13px;
+  color: #6c757d;
+}
+
+.rooms-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.room-tag {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Form Styles */
+.employee-form {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.room-assignments {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.room-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.room-checkbox:hover {
+  border-color: #007bff;
+  background: #f8f9fa;
+}
+
+.room-checkbox input[type="checkbox"] {
+  margin: 0;
+}
+
+.room-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.status-primary {
+  background: #007bff;
+  color: white;
+}
+
+.status-info {
+  background: #17a2b8;
+  color: white;
+}
+
+.status-success {
+  background: #28a745;
+  color: white;
+}
+
+.status-warning {
+  background: #ffc107;
+  color: #212529;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .employee-info {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .rooms-list {
+    justify-content: center;
+  }
+
+  .room-assignments {
+    grid-template-columns: 1fr;
+  }
+}
