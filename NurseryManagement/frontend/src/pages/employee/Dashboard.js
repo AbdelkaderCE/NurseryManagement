@@ -27,10 +27,13 @@ const EmployeeDashboard = () => {
       
       // Mock data for now since backend doesn't return these specific fields
       setMyChildren([]);
-      // Intentionally setting empty arrays as placeholders until backend integration for children and attendance is implemented
+      setTodayAttendance([]);
+    } catch (error) {
+      console.error('Error loading dashboard data:', error);
+      // Don't show alert, just log the error and show empty data
+      setDashboardData({});
       setMyChildren([]);
       setTodayAttendance([]);
-      alert('Error loading dashboard data');
     } finally {
       setLoading(false);
     }
