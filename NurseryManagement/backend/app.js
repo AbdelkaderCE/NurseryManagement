@@ -13,6 +13,7 @@ const attendanceRoutes = require('./routes/attendance');
 const activityRoutes = require('./routes/activities');
 const billingRoutes = require('./routes/billing');
 const reportRoutes = require('./routes/reports');
+const dashboardRoutes = require('./routes/dashboard');
 
 const app = express();
 
@@ -57,6 +58,7 @@ app.use('/api/attendance', attendanceRoutes);
 app.use('/api/activities', activityRoutes);
 app.use('/api/billing', billingRoutes);
 app.use('/api/reports', reportRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 // Handle undefined routes
 app.all('*', (req, res) => {

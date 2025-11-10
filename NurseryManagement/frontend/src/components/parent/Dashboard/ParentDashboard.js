@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import  childrenService  from '../../../services/children';
 import  billingService from '../../../services/billing';
-import  messagesService  from '../../../services/messages';
+import  messageService  from '../../../services/messages';
+import  dashboardService  from '../../../services/dashboard';
 import LoadingSpinner from '../../common/LoadingSpinner/LoadingSpinner';
+import Navbar from '../../common/Navbar/Navbar';
 import './ParentDashboard.css';
 
 const ParentDashboard = () => {
@@ -11,6 +13,7 @@ const ParentDashboard = () => {
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [loading, setLoading] = useState(true);
   const [activeChild, setActiveChild] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     loadDashboardData();
@@ -19,22 +22,26 @@ const ParentDashboard = () => {
   const loadDashboardData = async () => {
     try {
       setLoading(true);
-      const [childrenRes, billingRes, messagesRes] = await Promise.all([
-        childrenService.getMyChildren(),
-        billingService.getMyBilling(),
-        messagesService.getUnreadCount()
-      ]);
-
-      setChildren(childrenRes.children || childrenRes);
-      setBillingInfo(billingRes);
-      setUnreadMessages(messagesRes.count || 0);
+      setError(null);
       
-      if (childrenRes.children && childrenRes.children.length > 0) {
-        setActiveChild(childrenRes.children[0]);
+      // Use the parent dashboard API endpoint
+      const dashboardData = await dashboardService.getParentStats();
+      
+      if (dashboardData.data) {
+        setChildren(dashboardData.data.children || []);
+        setUnreadMessages(dashboardData.data.unreadMessages || 0);
+        setBillingInfo({ balanceDue: dashboardData.data.pendingPayments || 0 });
+        
+        if (dashboardData.data.children && dashboardData.data.children.length > 0) {
+          setActiveChild(dashboardData.data.children[0]);
+        }
       }
     } catch (error) {
       console.error('Error loading dashboard data:', error);
-      alert('Error loading dashboard data');
+      setChildren([]);
+      setUnreadMessages(0);
+      setBillingInfo({ balanceDue: 0 });
+      setError('Failed to load dashboard data. Please try again later.');
     } finally {
       setLoading(false);
     }
@@ -62,11 +69,33 @@ const ParentDashboard = () => {
     return <LoadingSpinner />;
   }
 
+  if (error) {
+    return (
+      <>
+        <Navbar />
+        <div className="parent-dashboard">
+          <div className="dashboard-header">
+            <h1>Parent Dashboard</h1>
+          </div>
+          <div className="dashboard-content">
+            <div className="dashboard-section">
+              <div className="error-message">
+                {error}
+              </div>
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   return (
-    <div className="parent-dashboard">
-      <div className="dashboard-header">
-        <h1>Parent Dashboard</h1>
-        <div className="header-stats">
+    <>
+      <Navbar />
+      <div className="parent-dashboard">
+        <div className="dashboard-header">
+          <h1>Parent Dashboard</h1>
+          <div className="header-stats">
           <div className="stat-card">
             <div className="stat-icon">👶</div>
             <div className="stat-info">
@@ -91,9 +120,9 @@ const ParentDashboard = () => {
             </div>
           </div>
         </div>
-      </div>
+        </div>
 
-      <div className="dashboard-content">
+        <div className="dashboard-content">
         {/* Children Overview */}
         <div className="dashboard-section">
           <h2>My Children</h2>
@@ -211,7 +240,8 @@ const ParentDashboard = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

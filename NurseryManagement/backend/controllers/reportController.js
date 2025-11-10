@@ -4,6 +4,7 @@ const Activity = require('../models/Activity');
 const Invoice = require('../models/Invoice');
 const Payment = require('../models/Payment');
 const Employee = require('../models/Employee');
+const Parent = require('../models/Parent'); // Used in getDashboardStats
 const generateReports = require('../utils/generateReports');
 
 // Generate attendance report

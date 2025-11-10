@@ -32,70 +32,40 @@ export const AuthProvider = ({ children }) => {
   };
 
   const login = async (email, password) => {
-    console.log('🚀 Login attempt with:', { email, password });
+    if (process.env.NODE_ENV === 'development') {
+      console.log('🚀 Login attempt with:', { email });
+    }
     
     try {
-      // TEMPORARY: Simulate successful login for testing
-      console.log('🔧 Using temporary login simulation');
+      // Use real backend authentication
+      const response = await authService.login(email, password);
       
-      let userData;
-      let userRole = 'parent';
-      
-      // Determine role based on email
-      if (email === 'admin@nursery.com') {
-        userRole = 'admin';
-        userData = {
-          id: '1',
-          firstName: 'Admin',
-          lastName: 'User',
-          email: 'admin@nursery.com',
-          role: 'admin',
-          phone: '+1234567890'
-        };
-      } else if (email === 'sarah.johnson@nursery.com') {
-        userRole = 'employee';
-        userData = {
-          id: '2',
-          firstName: 'Sarah',
-          lastName: 'Johnson',
-          email: 'sarah.johnson@nursery.com',
-          role: 'employee',
-          phone: '+1234567891'
+      if (response.success && response.token) {
+        const userData = response.user;
+        
+        // Store token and user data
+        localStorage.setItem('token', response.token);
+        localStorage.setItem('user', JSON.stringify(userData));
+        
+        setUser(userData);
+        
+        console.log('✅ Login successful:', userData);
+        
+        return { 
+          success: true, 
+          user: userData,
+          role: userData.role
         };
       } else {
-        userRole = 'parent';
-        userData = {
-          id: '3',
-          firstName: 'Parent',
-          lastName: 'User',
-          email: email,
-          role: 'parent',
-          phone: '+1234567892'
-        };
+        throw new Error('Invalid response from server');
       }
-
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
-      // Store in localStorage
-      localStorage.setItem('token', 'demo-token-' + Date.now());
-      localStorage.setItem('user', JSON.stringify(userData));
-      
-      setUser(userData);
-      
-      console.log('✅ Login successful:', userData);
-      
-      return { 
-        success: true, 
-        user: userData,
-        role: userRole
-      };
       
     } catch (error) {
       console.error('❌ Login error:', error);
+      const errorMessage = error.response?.data?.message || error.message || 'Login failed';
       return { 
         success: false, 
-        error: error.message || 'Login failed' 
+        error: errorMessage
       };
     }
   };

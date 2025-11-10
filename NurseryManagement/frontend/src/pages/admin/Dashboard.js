@@ -4,6 +4,7 @@ import  childrenService  from '../../services/children';
 import employeesService  from '../../services/employees';
 import  billingService  from '../../services/billing';
 import LoadingSpinner from '../../components/common/LoadingSpinner/LoadingSpinner';
+import Navbar from '../../components/common/Navbar/Navbar';
 import './Dashboard.css';
 
 const AdminDashboard = () => {
@@ -20,15 +21,33 @@ const AdminDashboard = () => {
     try {
       setLoading(true);
       
-      const [statsRes, activitiesRes, eventsRes] = await Promise.all([
+      const [statsRes, activitiesRes] = await Promise.all([
         dashboardService.getAdminStats(),
-        dashboardService.getRecentActivities(),
-        dashboardService.getUpcomingEvents()
+        dashboardService.getRecentActivities()
       ]);
 
-      setStats(statsRes);
-      setRecentActivities(activitiesRes.activities || activitiesRes);
-      setUpcomingEvents(eventsRes.events || eventsRes);
+      setStats(statsRes.data || statsRes);
+      setRecentActivities(activitiesRes.data || activitiesRes);
+      
+      // TODO: Replace mock upcoming events with backend API call when available.
+      // Currently using mock data for upcoming events as the backend endpoint is not implemented.
+      const now = new Date();
+      setUpcomingEvents([
+        { 
+          _id: 1, 
+          title: 'Parent-Teacher Meeting', 
+          date: new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 10, 0), // Tomorrow at 10:00 AM
+          description: 'Monthly meeting', 
+          type: 'meeting' 
+        },
+        { 
+          _id: 2, 
+          title: 'Field Trip', 
+          date: new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2, 9, 30), // Day after tomorrow at 9:30 AM
+          description: 'Zoo visit', 
+          type: 'trip' 
+        }
+      ]);
     } catch (error) {
       console.error('Error loading admin dashboard:', error);
       alert('Error loading dashboard data');
@@ -42,11 +61,13 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className="admin-dashboard">
-      <div className="page-header">
-        <h1>Admin Dashboard</h1>
-        <p>Welcome back! Here's what's happening today.</p>
-      </div>
+    <>
+      <Navbar />
+      <div className="admin-dashboard">
+        <div className="page-header">
+          <h1>Admin Dashboard</h1>
+          <p>Welcome back! Here's what's happening today.</p>
+        </div>
 
       {/* Statistics Cards */}
       <div className="stats-grid">
@@ -188,6 +209,7 @@ const AdminDashboard = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 

@@ -3,6 +3,7 @@ import  dashboardService  from '../../services/dashboard';
 import  childrenService  from '../../services/children';
 import  attendanceService  from '../../services/attendance';
 import LoadingSpinner from '../../components/common/LoadingSpinner/LoadingSpinner';
+import Navbar from '../../components/common/Navbar/Navbar';
 import './Dashboard.css';
 
 const EmployeeDashboard = () => {
@@ -18,19 +19,17 @@ const EmployeeDashboard = () => {
   const loadDashboardData = async () => {
     try {
       setLoading(true);
-      const user = JSON.parse(localStorage.getItem('user'));
       
-      const [dashboardRes, childrenRes, attendanceRes] = await Promise.all([
-        dashboardService.getEmployeeStats(user._id),
-        childrenService.getByEmployee(user._id),
-        attendanceService.getTodayAttendance()
-      ]);
+      const dashboardRes = await dashboardService.getEmployeeStats();
 
-      setDashboardData(dashboardRes);
-      setMyChildren(childrenRes.children || childrenRes);
-      setTodayAttendance(attendanceRes.attendance || attendanceRes);
-    } catch (error) {
-      console.error('Error loading employee dashboard:', error);
+      const data = dashboardRes.data || dashboardRes;
+      setDashboardData(data);
+      
+      // Mock data for now since backend doesn't return these specific fields
+      setMyChildren([]);
+      // Intentionally setting empty arrays as placeholders until backend integration for children and attendance is implemented
+      setMyChildren([]);
+      setTodayAttendance([]);
       alert('Error loading dashboard data');
     } finally {
       setLoading(false);
@@ -50,11 +49,13 @@ const EmployeeDashboard = () => {
   }
 
   return (
-    <div className="employee-dashboard">
-      <div className="page-header">
-        <h1>Employee Dashboard</h1>
-        <p>Welcome back! Here's your overview for today.</p>
-      </div>
+    <>
+      <Navbar />
+      <div className="employee-dashboard">
+        <div className="page-header">
+          <h1>Employee Dashboard</h1>
+          <p>Welcome back! Here's your overview for today.</p>
+        </div>
 
       {/* Quick Stats */}
       <div className="stats-grid">
@@ -194,6 +195,7 @@ const EmployeeDashboard = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 
